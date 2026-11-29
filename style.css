@@ -43,17 +43,28 @@ code { font-family: var(--type-mono); font-size: var(--type-scale-s); overflow-w
 .skip:focus { left: var(--space-l); top: var(--space-l); z-index: 1; background: var(--colour-on-ink); color: var(--colour-ink); padding: var(--space-s) var(--space-m); border-radius: var(--radius-m); }
 .visually-hidden { position: absolute; width: var(--size-edge); height: var(--size-edge); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* The wordmark is design/brand/wordmark.svg as a mask, so it takes the colour of the text around it. */
+/* ADR-048 · the wordmark in two layers: the whole name as a mask in the lesser tone, and the ai over it in the brighter one.
+   The aspect ratio is wordmark.svg's frame; both files share it. */
 .wordmark {
   display: inline-block;
-  height: 1.25em;
-  aspect-ratio: 4969 / 730;
-  background: currentColor;
+  position: relative;
+  height: 1.35em;
+  aspect-ratio: 4776 / 794;
+  background: var(--colour-muted);
   -webkit-mask: url('brand/wordmark.svg') no-repeat left center / contain;
   mask: url('brand/wordmark.svg') no-repeat left center / contain;
-  vertical-align: -0.2em;
+  vertical-align: -0.05em;
 }
-.wordmark.small { height: 1.1em; }
+.wordmark::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--colour-ink);
+  -webkit-mask: url('brand/wordmark-ai.svg') no-repeat left center / contain;
+  mask: url('brand/wordmark-ai.svg') no-repeat left center / contain;
+}
+.head .wordmark { background: var(--colour-on-ink-muted); }
+.head .wordmark::after { background: var(--colour-on-ink); }
 
 /* The head: ink is the ground (ADR-034). */
 .head { background: var(--colour-ink); color: var(--colour-on-ink); }
@@ -71,7 +82,7 @@ code { font-family: var(--type-mono); font-size: var(--type-scale-s); overflow-w
 .bar nav a { color: var(--colour-on-ink-muted); text-decoration: none; min-height: var(--size-control); display: inline-flex; align-items: center; }
 .bar nav a:hover { color: var(--colour-on-ink); text-decoration: underline; }
 
-.hero { padding-top: var(--space-xxl); padding-bottom: calc(var(--space-xxl) * 1.5); display: flex; flex-direction: column; gap: var(--space-l); }
+.hero { padding-top: var(--space-xxl); padding-bottom: var(--space-xxl); display: flex; flex-direction: column; gap: var(--space-l); }
 .hero h1 {
   font-family: var(--type-serif);
   font-weight: var(--type-weight-strong);
@@ -83,6 +94,25 @@ code { font-family: var(--type-mono); font-size: var(--type-scale-s); overflow-w
 .lede { font-family: var(--type-serif); font-size: var(--type-scale-lg); line-height: var(--type-lineHeight-reading); color: var(--colour-on-ink-muted); max-width: 32em; }
 .ctas { display: flex; flex-wrap: wrap; gap: var(--space-m); padding-top: var(--space-s); }
 .meta { color: var(--colour-on-ink-muted); font-size: var(--type-scale-s); }
+
+/* FR-173 · The film, on the head's ink. Its poster is ink too, so a hairline frames it; the words below it are text. */
+.film {
+  max-width: var(--size-column);
+  margin: 0 auto;
+  padding: 0 var(--space-l) calc(var(--space-xxl) * 1.5);
+  display: flex; flex-direction: column; gap: var(--space-m);
+  scroll-margin-top: var(--space-l);
+}
+.film video {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  border-radius: var(--radius-l);
+  outline: var(--size-edge) solid var(--colour-on-ink-muted); outline-offset: calc(-1 * var(--size-edge));
+  background: var(--colour-ink);
+}
+.film figcaption { display: flex; flex-direction: column; gap: var(--space-xs); color: var(--colour-on-ink-muted); font-size: var(--type-scale-s); max-width: var(--size-column-narrow); }
+/* A summary keeps its list-item display, so its disclosure triangle stays: the padding gives it a finger's height. */
+.film summary { cursor: pointer; color: var(--colour-on-ink); padding: var(--space-s) 0; width: fit-content; text-decoration: underline; text-underline-offset: 0.2em; }
+.film details ol { margin: 0 0 var(--space-s); padding-left: var(--space-xl); display: flex; flex-direction: column; gap: var(--space-xs); }
 
 .button {
   display: inline-flex; align-items: center; justify-content: center;
@@ -171,7 +201,9 @@ main > section > p { max-width: var(--size-column-narrow); }
   .version td:nth-child(2) { color: var(--colour-muted); font-size: var(--type-scale-s); }
 }
 
-/* Forced colours drop backgrounds, and the wordmark is a mask over one: give it the system's text colour. */
-@media (forced-colors: active) { .wordmark { forced-color-adjust: none; background: CanvasText; } }
+/* Forced colours drop backgrounds, and the wordmark is a mask over one: give both layers the system's text colour. */
+@media (forced-colors: active) {
+  .wordmark, .wordmark::after, .head .wordmark, .head .wordmark::after { forced-color-adjust: none; background: CanvasText; }
+}
 
 @media (prefers-reduced-motion: reduce) { .button { transition: none; } }

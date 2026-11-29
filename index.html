@@ -26,6 +26,7 @@
       <span class="wordmark" role="img" aria-label="Maieutica"></span>
     </a>
     <nav aria-label="On this page">
+      <a href="#film">See it work</a>
       <a href="#download">Download</a>
       <a href="#versions">Versions</a>
       <a href="#what-is-seen">What is seen</a>
@@ -38,8 +39,39 @@
       <a class="button primary" href="#windows">Get it for Windows</a>
       <a class="button" href="#linux">Get it for Linux</a>
     </div>
-    <p class="meta">A free app for your computer · needs a paid Claude plan or an Anthropic API key<!-- generated:start latest --> · version 0.4.0, about 180 MB<!-- generated:end latest --></p>
+    <p class="meta">A free app for your computer · needs a paid Claude plan or an Anthropic API key<!-- generated:start latest --> · version 1.0.0, about 180 MB<!-- generated:end latest --></p>
   </div>
+  <!-- FR-173 · Maieutica at work: one real curriculum, filmed. Played from this page's own folder, and only when asked. -->
+  <figure class="film" id="film" aria-labelledby="film-h">
+    <h2 id="film-h" class="visually-hidden">Maieutica at work</h2>
+    <video controls preload="none" playsinline poster="film/poster.jpg" width="1920" height="1080" aria-describedby="film-about">
+      <source src="film/maieutica-at-work.mp4" type="video/mp4">
+      <p>This browser cannot play the film. Its words are below.</p>
+    </video>
+    <figcaption>
+      <p id="film-about">One real curriculum, from what Alice wants to learn to the threat model she builds as she goes. Silent, with captions, about a minute and a quarter.</p>
+      <details>
+        <summary>The film's words, as text</summary>
+        <ol>
+          <li>Alice has just been made her company's cybersecurity expert. By February, she must deliver a threat model.</li>
+          <li>She tells Maieutica what she wants to learn.</li>
+          <li>It asks, one question at a time. She answers in her own words, or with a click.</li>
+          <li>It proposes where to look: her Confluence, her Jira, her files, the standards.</li>
+          <li>It reads them, and says what it read. And what it could not.</li>
+          <li>It finds where her documents contradict each other, and where they contradict what she said.</li>
+          <li>She agrees the goal. Nothing is written until she does.</li>
+          <li>A curriculum built around her system.</li>
+          <li>Every step teaches on her own architecture.</li>
+          <li>Each step ends with practice on her own system, and a task for the real threat model.</li>
+          <li>After each step, she says how it went. The next step is pitched to match.</li>
+          <li>She asks for a new topic and drops another. The curriculum changes with her.</li>
+          <li>She builds the real threat model as she goes. Risk decisions stay with the people who own them.</li>
+          <li>Whatever you want to learn, a curriculum made for you.</li>
+        </ol>
+        <p>Lindmatt Home, its maker and every document shown are invented for this film. Everything Maieutica shows is its real output.</p>
+      </details>
+    </figcaption>
+  </figure>
 </header>
 
 <main>
@@ -87,7 +119,7 @@
         <h3 id="windows-h">Windows</h3>
         <!-- generated:start windows -->
         <p class="needs">Checked on Windows 10 and Windows 11, 64-bit. No administrator rights: it installs for you alone.</p>
-        <a class="button primary" href="https://github.com/keiserapp/maieutica/releases/download/v0.4.0/Maieutica_0.4.0_x64-setup.exe">Maieutica_0.4.0_x64-setup.exe · 115 MB</a>
+        <a class="button primary" href="https://github.com/keiserapp/maieutica/releases/download/v1.0.0/Maieutica_1.0.0_x64-setup.exe">Maieutica_1.0.0_x64-setup.exe · 115 MB</a>
         <!-- generated:end windows -->
         <div class="steps">
           <h4>What Windows shows the first time</h4>
@@ -103,7 +135,7 @@
         <h3 id="linux-h">Linux</h3>
         <!-- generated:start linux -->
         <p class="needs">Checked on Ubuntu 22.04 and 24.04, 64-bit.</p>
-        <a class="button primary" href="https://github.com/keiserapp/maieutica/releases/download/v0.4.0/Maieutica_0.4.0_amd64.deb">Maieutica_0.4.0_amd64.deb · 180 MB</a>
+        <a class="button primary" href="https://github.com/keiserapp/maieutica/releases/download/v1.0.0/Maieutica_1.0.0_amd64.deb">Maieutica_1.0.0_amd64.deb · 180 MB</a>
         <!-- generated:end linux -->
         <p class="aside">The .deb opens in your software installer. An update to it asks for your computer's password, possibly twice.</p>
       </article>
@@ -121,6 +153,34 @@
     <h2 id="versions-h">Every version</h2>
     <p>Every version stays here, with what it changed. A file is never replaced under the same version: a fix is a new version.</p>
     <!-- generated:start versions -->
+    <article class="version" data-version="1.0.0" aria-labelledby="v1-0-0">
+      <header>
+        <h3 id="v1-0-0"><span id="v100"></span>1.0.0</h3>
+        <p class="date"><time datetime="2026-11-29">29 November 2026</time></p>
+      </header>
+      <div class="notes">
+        <h4>New</h4>
+        <h5>Your curricula</h5>
+        <ul><li>When you make a new curriculum, you can add files and folders that say what you want from it: a brief, notes, an example of what you want to be able to do. The agent reads them before its first question. They stay where they are on your computer: nothing is copied.</li></ul>
+        <h5>Your sources</h5>
+        <ul><li>You can drop files and folders on Maieutica’s window to add them: on a curriculum’s Sources page, or while you make a new curriculum.</li><li>“Add files…” and “Add folders…” open your computer’s own window for choosing, in front of Maieutica. On Windows it is Explorer’s, so you can type or paste a whole path, and choose several files, or several folders, at once.</li></ul>
+        <h5>How Maieutica looks</h5>
+        <ul><li>Maieutica’s name now looks the same in its window, in its installer and on getmaieutica.com: maieutica, with the ai standing out a little from the rest.</li></ul>
+        <h4>Fixed</h4>
+        <h5>Signing in and paying for the agent</h5>
+        <ul><li>On your own API key, after “Ask again” read the key from a password store you had just unlocked, the bar could go on saying “Key not read”. It now says “Your API key” once the turn has read it.</li></ul>
+        <h5>Starting Maieutica</h5>
+        <ul><li>On Windows, Maieutica no longer opens a black window beside its own. Closing that window used to end Maieutica.</li></ul>
+      </div>
+      <table>
+        <caption class="visually-hidden">Files of version 1.0.0</caption>
+        <thead><tr><th scope="col">File</th><th scope="col">Size</th><th scope="col">SHA-256</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://github.com/keiserapp/maieutica/releases/download/v1.0.0/Maieutica_1.0.0_x64-setup.exe">Maieutica_1.0.0_x64-setup.exe</a></td><td>115 MB</td><td><span class="visually-hidden">SHA-256 </span><code>7f842820925c286a73049e33c793124696c11ef2457f78b6b659099c751a8431</code></td></tr>
+          <tr><td><a href="https://github.com/keiserapp/maieutica/releases/download/v1.0.0/Maieutica_1.0.0_amd64.deb">Maieutica_1.0.0_amd64.deb</a></td><td>180 MB</td><td><span class="visually-hidden">SHA-256 </span><code>ac8330858ea9877197ec2294eb99d06536ff00be73fea92e81bff2f50d4f34b9</code></td></tr>
+        </tbody>
+      </table>
+    </article>
     <article class="version" data-version="0.4.0" aria-labelledby="v0-4-0">
       <header>
         <h3 id="v0-4-0"><span id="v040"></span>0.4.0</h3>
@@ -249,7 +309,7 @@
 </main>
 
 <footer class="foot">
-  <p><span class="wordmark small" role="img" aria-label="Maieutica"></span> is made by Richard Keiser in Zurich. Its download page has one address, <strong>getmaieutica.com</strong>: a copy offered anywhere else is not from him unless this page links to it.</p>
+  <p>Maieutica is made by Richard Keiser in Zurich. Its download page has one address, <strong>getmaieutica.com</strong>: a copy offered anywhere else is not from him unless this page links to it.</p>
 </footer>
 </body>
 </html>
