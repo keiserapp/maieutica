@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>The most useful thing I wrote for my AI agents was a defect log · How Maieutica is built</title>
+<meta name="description" content="How Maieutica is built, part 1: two prototypes, a log of every defect and its cause, and the five rules that came from counting causes, not symptoms.">
+<link rel="canonical" href="https://getmaieutica.com/how-its-built/the-rules-came-from-the-defects/">
+<link rel="icon" href="../../brand/icon-small.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../series.css">
+</head>
+<body>
+<a class="skip" href="#text">Skip to the article</a>
+
+<header class="head">
+  <div class="bar">
+    <a class="home" href="../../" aria-label="Maieutica, the download page">
+      <img class="icon" src="../../brand/icon.svg" alt="" width="32" height="32">
+      <span class="wordmark" role="img" aria-label="Maieutica"></span>
+    </a>
+    <nav aria-label="This site">
+      <a href="../">How it's built</a>
+      <a href="../../#film">See it work</a>
+      <a href="../../#download">Download</a>
+    </nav>
+  </div>
+  <div class="hero">
+    <p class="crumb"><a href="../">How Maieutica is built</a> · Part 1 of 7</p>
+    <h1>The most useful thing I wrote for my AI agents was a defect log</h1>
+    <p class="lede">Two prototypes, every defect logged with its cause, and five rules that came from counting causes, not symptoms.</p>
+    <p class="byline">Richard Keiser · 14 December 2026 · Figures as of 13 December 2026</p>
+  </div>
+</header>
+
+<main id="text">
+<article class="article">
+
+  <section class="short" aria-labelledby="short-h">
+    <h2 id="short-h">The short version</h2>
+    <p>The whole article in nine pages, and a five-page guide to put it into practice.</p>
+    <ol class="strip" aria-label="The carousel, nine pages">
+      <li><img src="carousel/page-1.webp" width="1080" height="1350" alt="How Maieutica is built, part 1: The most useful thing I wrote for my AI agents was a defect log." loading="lazy"></li>
+      <li><img src="carousel/page-2.webp" width="1080" height="1350" alt="One person steers; agents define, build, review and merge. I order the backlog and decide; agents define, build, review, check and merge for hours without me; findings are triaged back into the backlog. 2,039 commits, 365 pull requests merged since August." loading="lazy"></li>
+      <li><img src="carousel/page-3.webp" width="1080" height="1350" alt="I counted causes, not symptoms. Defects per cause in two prototypes: silence 7, a monitor still showing the old design 7, someone else's code used without checking 5, two owners of one fact 4." loading="lazy"></li>
+      <li><img src="carousel/page-4.webp" width="1080" height="1350" alt="Rule 1: Nothing fails silently. The code sent a message only if the connection was open, with no else branch; every click after a disconnect was thrown away." loading="lazy"></li>
+      <li><img src="carousel/page-5.webp" width="1080" height="1350" alt="Rule 2: One writer per fact. The agent asked for agreement in a card and the app had its own button: 18 refusals in one run." loading="lazy"></li>
+      <li><img src="carousel/page-6.webp" width="1080" height="1350" alt="Rule 3: A rule that matters is enforced in code, where the write happens. Before, the rules were in the prompt and broken anyway; now a hook refuses code edits until the item is defined." loading="lazy"></li>
+      <li><img src="carousel/page-7.webp" width="1080" height="1350" alt="4: Check what exists before you build around it. 5: Test where people click. Two minutes of reading found a built-in switch; 251 passing tests missed every defect the user found." loading="lazy"></li>
+      <li><img src="carousel/page-8.webp" width="1080" height="1350" alt="From your defects to rules that hold, in five steps: 1, log every defect with its cause; 2, count causes, not symptoms; 3, write few rules, each traced to its defects; 4, enforce what matters where the write happens; 5, make reviews cite rules." loading="lazy"></li>
+      <li><img src="carousel/page-9.webp" width="1080" height="1350" alt="Agents don't follow your intentions. They follow your system. Lead the system, not the agents. The free 5-page guide is at getmaieutica.com/how-its-built." loading="lazy"></li>
+    </ol>
+    <div class="ctas">
+      <a class="button primary" href="rules-your-ai-agents-cant-break.pdf">The guide: Rules your AI agents can't break (PDF, 5 pages)</a>
+      <a class="button" href="carousel.pdf">The carousel (PDF)</a>
+    </div>
+  </section>
+
+  <h2>Why Maieutica exists</h2>
+  <p>At a medtech startup, we defined clear roles and responsibilities. That needed new roles, such as a cybersecurity expert. It also showed that people wanted to grow into others, such as architect. But, as in every startup, people were busy with their daily work. Nobody had time for a course, and theory alone would not have helped them.</p>
+  <p>So my idea was a tool that teaches the craft itself, on your own work. An AI agent asks what you want to learn. It builds a curriculum from your own sources, such as documents, Jira tickets or source code, and from the state of the art on the web. And the curriculum changes as you learn, with your feedback. That tool is Maieutica. Here it is at work:</p>
+  <figure class="clip">
+    <video controls preload="none" playsinline poster="../../film/poster.jpg" width="1920" height="1080" aria-describedby="clip-about">
+      <source src="../../film/maieutica-at-work.mp4" type="video/mp4">
+      <p>This browser cannot play the film. <a href="../../#film">Its words are on the download page.</a></p>
+    </video>
+    <figcaption id="clip-about" class="note">One real curriculum, from what Alice wants to learn to the threat model she builds as she goes. Silent, with captions, about a minute and a quarter. <a href="../../#film">The film's words, as text.</a></figcaption>
+  </figure>
+
+  <h2>How it is built</h2>
+  <p>I have spent 20 years building and leading software platforms and the teams behind them. Maieutica is the first one I built with a team of AI agents. One coding agent writes the code. Six specialist agents design, review, and judge what may enter the backlog. I steer one backlog. Since 8 August, that came to <span class="lit">2,039 commits and 365 merged pull requests</span>.</p>
+
+  <figure class="system" aria-labelledby="system-h">
+    <h3 id="system-h">One person steers; agents define, build, review and merge</h3>
+    <ol class="flow">
+      <li class="you"><strong>You</strong>Put the backlog in order, and decide what only you can decide.</li>
+      <li><strong>One backlog</strong>Every piece of work, in your order.</li>
+      <li class="key"><strong>Define</strong>Agents as architect and designer: the need, the requirements, the decisions, the flow of any screen.</li>
+      <li><strong>Build</strong>The coding agent, for hours, without you. Tests first.</li>
+      <li><strong>Review</strong>Reviewer, security reviewer, UX reviewer, requirements tracer. Every blocking finding cites a rule.</li>
+      <li><strong>Check and merge</strong>The checks run; the change merges.</li>
+    </ol>
+    <figcaption class="note">What a review finds beside the change goes to a seventh step: a triage agent judges, starting from no, whether it is fixed now, noted, filed, or set aside. Only what it files goes back into the backlog, and the weightiest new items wait for your yes.</figcaption>
+  </figure>
+
+  <p>The most important work happens before any code is written. In the define step, agents work as architect and designer. They write down the need, the requirements and the decisions, and they draw the flow of any screen that changes. Then the coding agent knows exactly what to build. It runs for hours without me, and I get time to focus on something else.</p>
+  <p>But before any of that, there were the rules.</p>
+
+  <h2>Two prototypes, and a log of causes</h2>
+  <p>I started with two throwaway prototypes, both built with AI. In the first, the curriculum was made and run through Claude chat. In the second, the agent was part of the app, in the browser only. I logged every real failure they produced, with its cause and the rule it earned. Then I counted causes, not symptoms, because the same cause comes back under different symptoms.</p>
+  <p>Four causes stood out, by the number of defects each one caused:</p>
+  <ul class="causes">
+    <li><span class="n">7</span><span><strong>Silence.</strong> Something did not happen, and nothing said so. A button did nothing, and nothing said why.</span></li>
+    <li><span class="n">7</span><span><strong>A monitor still showing the old design.</strong> It said "No sessions yet. Open the app" while the app was open and in use.</span></li>
+    <li><span class="n">5</span><span><strong>Someone else's code, used without checking.</strong> One setting of the agent's toolkit silently switched off another, so the question card would never have shown.</span></li>
+    <li><span class="n">4</span><span><strong>Two owners of one fact.</strong> The agent and the app each kept their own "goal agreed".</span></li>
+  </ul>
+  <p>Those causes, and where the tests had missed, became five rules at the top of the working agreement that every agent reads first. The monitor cause became a question every change answers before review: does the monitoring still describe how this works?</p>
+
+  <section class="rule" aria-labelledby="r1">
+    <h3 id="r1">Rule 1: Nothing fails silently</h3>
+    <p>The worst defect: every button on every page did nothing, "most of the time". The code sent a message only while the connection was open: <code>if (ws.readyState === 1) ws.send(...)</code>. There was <span class="lit">no else branch</span>. After any disconnect, every click was thrown away, and the only clue was one line at the bottom of a log. I reported the same symptom three times, over three different causes.</p>
+    <p>That line also reads beautifully. So the agreement adds: simplicity never wins against a failure state.</p>
+  </section>
+
+  <section class="rule" aria-labelledby="r2">
+    <h3 id="r2">Rule 2: One writer per fact</h3>
+    <p>In one run, the agent was refused <span class="lit">18 times</span>, and I was asked to confirm the goal three times. The agent asked for agreement in a card; the app had its own button. I answered the card, the app never learned, the gate stayed shut, and the agent tried again. Two mechanisms for one fact is a defect, even when both work.</p>
+  </section>
+
+  <section class="rule" aria-labelledby="r3">
+    <h3 id="r3">Rule 3: A rule that matters is enforced in code, at the point of the write</h3>
+    <p>The first prototype kept its rules in prose. They were stated correctly and broken anyway. An agent is not deterministic, so a rule that lives only in a prompt will be broken one day.</p>
+    <p>Today, a hook refuses any edit to the code or the tests while the backlog item is not ready: defined, with its requirements accepted. The working agreement still says so in words, but it is the tool that holds.</p>
+  </section>
+
+  <section class="rule" aria-labelledby="r4">
+    <h3 id="r4">Rule 4: Check the interface before working around it</h3>
+    <p>To switch the AI model mid-conversation, the plan was to rebuild the whole connection to it, with the risk of two parts of the app reading the same stream. Two minutes reading the toolkit's documentation, its SDK types, showed a built-in function that does exactly that. Every defect that came from trusting someone else's code without checking was cheap to check.</p>
+  </section>
+
+  <section class="rule" aria-labelledby="r5">
+    <h3 id="r5">Rule 5: Test where the person clicks</h3>
+    <p>The prototype had <span class="lit">251 passing tests</span>. Every defect I found was in the layer those tests could not reach: steps not appearing, a monitor that lied, the silent button. If you don't test where people click, they become your test suite.</p>
+  </section>
+
+  <h2>Why this matters more with agents</h2>
+  <p>Agents don't follow your intentions. They follow your system. A rule in code holds every time, for every agent, also at night when nobody watches. A rule in prose holds until it doesn't.</p>
+  <p>The log did not stop with the prototypes. It now holds 270 defects. Every blocking review finding must cite a rule, and every rule traces back to a defect in the log. When a rule is overridden often, the rule is wrong, and the standard is fixed rather than argued with.</p>
+
+  <h2>What a leader can take from it</h2>
+  <ul>
+    <li>Derive your working agreement from your own incidents, not from taste. Count causes, not symptoms.</li>
+    <li>Put the rules that matter where the work is written: hooks, checks, gates. Keep prose for what needs judgement.</li>
+    <li>Let reviewers cite rules, and watch the overrides. They tell you which rule is wrong.</li>
+  </ul>
+  <p>Lead the system, not the agents.</p>
+  <div class="guide">
+    <h3>Put it into practice</h3>
+    <p>The guide takes you through it step by step: the method, templates for a defect log, a rule and a review finding, a working hook for Claude Code, the pitfalls I met, and a checklist for your first week.</p>
+    <div class="ctas"><a class="button primary" href="rules-your-ai-agents-cant-break.pdf">Download the guide (PDF, 5 pages)</a></div>
+  </div>
+
+  <h2>Limits</h2>
+  <p>This is one person, a new codebase and few users so far, not a 200-engineer organisation. But the agents produced real team dynamics: queues, review load, and work about the work. That is where the next parts go.</p>
+
+  <h2>Coming in this series</h2>
+  <ol class="series">
+    <li><a href="./">1 · The rules came from the defects</a> (this article)</li>
+    <li class="soon">2 · Six agents, one standard</li>
+    <li class="soon">3 · Steering a team that never sleeps</li>
+    <li class="soon">4 · When the machine started building itself</li>
+    <li class="soon">5 · Measure the flow, not the output</li>
+    <li class="soon">6 · Is the tutor any good?</li>
+    <li class="soon">7 · Seven lessons for leading agents</li>
+  </ol>
+
+  <div class="doors">
+    <p>Want more, or to compare notes? <a href="https://www.linkedin.com/in/richardkeiser/">Message me on LinkedIn.</a></p>
+    <p>And what all this built: Maieutica, a curriculum made for you. It is free, and needs a paid Claude plan or an Anthropic API key.</p>
+    <div class="ctas"><a class="button primary" href="../../#download">Download Maieutica</a></div>
+  </div>
+
+</article>
+</main>
+
+<footer class="foot">
+  <p>Maieutica is made by Richard Keiser in Zurich. Its download page has one address, <strong>getmaieutica.com</strong>: a copy offered anywhere else is not from him unless this page links to it.</p>
+</footer>
+</body>
+</html>
