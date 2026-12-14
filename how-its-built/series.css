@@ -1,0 +1,94 @@
+/* How Maieutica is built: the series' pages. Every colour, size and space is a token from ../tokens.css, as on the
+   download page; em measures and percentages are layout. Loaded after ../style.css, whose fonts and head it reuses. */
+
+.head .crumb { color: var(--colour-on-ink-muted); font-size: var(--type-scale-s); }
+.head .crumb a { color: var(--colour-on-ink); }
+
+.article {
+  max-width: var(--size-column);
+  margin: 0 auto;
+  padding: calc(var(--space-xxl) * 1.5) var(--space-l) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+.article > * { max-width: var(--size-measure); }
+.article p, .article li {
+  font-family: var(--type-serif);
+  font-size: var(--type-scale-reading);
+  line-height: var(--type-lineHeight-reading);
+}
+.article h2 { padding-top: var(--space-l); }
+.article h3 {
+  font-family: var(--type-serif);
+  font-size: var(--type-scale-lg);
+  line-height: var(--type-lineHeight-tight);
+  padding-top: var(--space-s);
+}
+.article ul, .article ol { margin: 0; padding-left: var(--space-xl); display: flex; flex-direction: column; gap: var(--space-xs); }
+.article code { font-size: var(--type-scale-base); background: var(--colour-sunk); border-radius: var(--radius-s); padding: 0 var(--space-xs); }
+/* The lit gold is too faint for text on the light ground (about 3:1), so here it underlines what it marks. */
+.article .lit { font-weight: var(--type-weight-strong); text-decoration: underline; text-decoration-color: var(--colour-lit); text-decoration-thickness: var(--size-edge-strong); text-underline-offset: 0.25em; }
+.article .note { color: var(--colour-muted); font-family: var(--type-family); font-size: var(--type-scale-s); line-height: var(--type-lineHeight-normal); }
+
+/* The system in one picture: a list, so it reads in order on a phone and to a screen reader, drawn as a row on a wide
+   window. The return arrow is said in words below it. */
+.system { max-width: none; margin: 0; display: flex; flex-direction: column; gap: var(--space-m); }
+.article .flow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13em), 1fr));
+  gap: var(--space-m);
+  counter-reset: step;
+}
+.flow li {
+  counter-increment: step;
+  border: var(--size-edge) solid var(--colour-line);
+  border-radius: var(--radius-l);
+  background: var(--colour-panel);
+  padding: var(--space-m);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  font-family: var(--type-family);
+  font-size: var(--type-scale-s);
+  line-height: var(--type-lineHeight-normal);
+}
+.flow li::before { content: counter(step); color: var(--colour-muted); font-size: var(--type-scale-xs); font-weight: var(--type-weight-strong); }
+.flow li strong { font-family: var(--type-serif); font-size: var(--type-scale-reading); line-height: var(--type-lineHeight-tight); }
+.flow li.you { background: var(--colour-ink); color: var(--colour-on-ink); border-color: var(--colour-ink); }
+.flow li.you::before { color: var(--colour-on-ink-muted); }
+.flow li.key { border-color: var(--colour-lit); border-width: var(--size-edge-strong); }
+.system .note { max-width: var(--size-column-narrow); }
+
+.article .causes { list-style: none; padding: 0; }
+.causes li { display: grid; grid-template-columns: 2.5em minmax(0, 1fr); gap: var(--space-m); align-items: baseline; }
+.causes .n { font-family: var(--type-serif); font-size: var(--type-scale-xl); font-weight: var(--type-weight-strong); text-align: right; }
+
+.rule { border-top: var(--size-edge) solid var(--colour-line); padding-top: var(--space-m); display: flex; flex-direction: column; gap: var(--space-m); }
+
+.article .series { list-style: none; padding: 0; }
+.series li { border-top: var(--size-edge) solid var(--colour-line); padding-top: var(--space-s); }
+.series .soon { color: var(--colour-muted); }
+
+.doors { display: flex; flex-direction: column; gap: var(--space-m); border-top: var(--size-edge-strong) solid var(--colour-ink); padding-top: var(--space-l); }
+.doors .ctas { padding-top: 0; }
+
+.byline { color: var(--colour-on-ink-muted); font-size: var(--type-scale-s); }
+
+/* The short version: the carousel's pages side by side, scrolled across; each page an image with its words as alt text. */
+.short { max-width: none; display: flex; flex-direction: column; gap: var(--space-m); padding-bottom: var(--space-l); border-bottom: var(--size-edge) solid var(--colour-line); }
+.short > p { max-width: var(--size-measure); }
+.article .strip { list-style: none; margin: 0; padding: 0 0 var(--space-s); display: flex; flex-direction: row; gap: var(--space-m); overflow-x: auto; scroll-snap-type: x mandatory; }
+.article .strip li { flex: 0 0 min(70%, 15em); scroll-snap-align: start; }
+.strip img { display: block; width: 100%; height: auto; border-radius: var(--radius-l); }
+.short .ctas, .guide .ctas { padding-top: 0; display: flex; flex-wrap: wrap; gap: var(--space-m); }
+
+/* The film, on the light page: framed by a hairline, its words a link away. */
+.clip { margin: 0; display: flex; flex-direction: column; gap: var(--space-s); max-width: none; }
+.clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius-l); background: var(--colour-ink); }
+
+.guide { border: var(--size-edge-strong) solid var(--colour-lit); border-radius: var(--radius-l); padding: var(--space-l); display: flex; flex-direction: column; gap: var(--space-m); background: var(--colour-panel); }
+.guide h3 { padding-top: 0; }
