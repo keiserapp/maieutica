@@ -25,12 +25,12 @@
       <img class="icon" src="brand/icon.svg" alt="" width="32" height="32">
       <span class="wordmark" role="img" aria-label="Maieutica"></span>
     </a>
-    <nav aria-label="On this page">
+    <nav aria-label="This site">
       <a href="#film">See it work</a>
       <a href="#download">Download</a>
       <a href="#versions">Versions</a>
       <a href="#what-is-seen">What is seen</a>
-      <a href="how-its-built/">How it's built</a>
+      <a href="how-its-built/">Built with agents</a>
     </nav>
   </div>
   <div class="hero">
@@ -40,7 +40,7 @@
       <a class="button primary" href="#windows">Get it for Windows</a>
       <a class="button" href="#linux">Get it for Linux</a>
     </div>
-    <p class="meta">A free app for your computer · needs a paid Claude plan or an Anthropic API key<!-- generated:start latest --> · version 1.0.0, about 180 MB<!-- generated:end latest --></p>
+    <p class="meta">A free app for your computer · needs a paid Claude plan or an Anthropic API key<!-- generated:start latest --> · version 1.1.0, about 180 MB<!-- generated:end latest --></p>
   </div>
   <!-- FR-173 · Maieutica at work: one real curriculum, filmed. Played from this page's own folder, and only when asked. -->
   <figure class="film" id="film" aria-labelledby="film-h">
@@ -120,7 +120,7 @@
         <h3 id="windows-h">Windows</h3>
         <!-- generated:start windows -->
         <p class="needs">Checked on Windows 10 and Windows 11, 64-bit. No administrator rights: it installs for you alone.</p>
-        <a class="button primary" href="https://github.com/keiserapp/maieutica/releases/download/v1.0.0/Maieutica_1.0.0_x64-setup.exe">Maieutica_1.0.0_x64-setup.exe · 115 MB</a>
+        <a class="button primary" href="https://github.com/keiserapp/maieutica/releases/download/v1.1.0/Maieutica_1.1.0_x64-setup.exe">Maieutica_1.1.0_x64-setup.exe · 115 MB</a>
         <!-- generated:end windows -->
         <div class="steps">
           <h4>What Windows shows the first time</h4>
@@ -136,7 +136,7 @@
         <h3 id="linux-h">Linux</h3>
         <!-- generated:start linux -->
         <p class="needs">Checked on Ubuntu 22.04 and 24.04, 64-bit.</p>
-        <a class="button primary" href="https://github.com/keiserapp/maieutica/releases/download/v1.0.0/Maieutica_1.0.0_amd64.deb">Maieutica_1.0.0_amd64.deb · 180 MB</a>
+        <a class="button primary" href="https://github.com/keiserapp/maieutica/releases/download/v1.1.0/Maieutica_1.1.0_amd64.deb">Maieutica_1.1.0_amd64.deb · 180 MB</a>
         <!-- generated:end linux -->
         <p class="aside">The .deb opens in your software installer. An update to it asks for your computer's password, possibly twice.</p>
       </article>
@@ -154,6 +154,40 @@
     <h2 id="versions-h">Every version</h2>
     <p>Every version stays here, with what it changed. A file is never replaced under the same version: a fix is a new version.</p>
     <!-- generated:start versions -->
+    <article class="version" data-version="1.1.0" aria-labelledby="v1-1-0">
+      <header>
+        <h3 id="v1-1-0"><span id="v110"></span>1.1.0</h3>
+        <p class="date"><time datetime="2026-12-17">17 December 2026</time></p>
+      </header>
+      <div class="notes">
+        <h4>New</h4>
+        <ul><li>Until you choose a model, the agent is Opus 5.5, in curricula under way too: more of your plan, or twice the cost per token with your own key. You can still choose Sonnet 5.5.</li><li>Once your curricula are in a folder you chose, “Move back to this computer only” moves them back to the folder they began in here, with no hidden folder to find. As with any move, it says first what that means, then copies and checks every file.</li><li>“Start” on a module now opens it and has the agent write its first step, in one press: one turn of the agent’s. At a limit, or with no agent, it still starts the module and says why no step is being written.</li><li>When you press “Read these”, the agent is now told which files it has already read whole, like a file you gave with a new curriculum, so it need not read them again. Sources marks them “Already read whole”, and What was read shows what was read with the questions.</li></ul>
+        <h5>getmaieutica.com</h5>
+        <ul><li>getmaieutica.com shows Maieutica at work in a one-minute film, played only if you start it.</li><li>getmaieutica.com tells how Maieutica is built, in a series.</li></ul>
+        <h4>Fixed</h4>
+        <ul><li>A turn the provider started on another model than the one asked now stops, naming both.</li><li>An effort chosen just after a model no longer undoes it.</li><li>The agent’s words could show markdown’s marks, like asterisks for bold and hashes for headings. Those marks are now taken out wherever you read its words; what it wrote before keeps them.</li><li>If Maieutica did not answer as it started, your curricula or the agreement said so until you pressed Try again, even once it answered. They are now read again by themselves.</li></ul>
+        <h5>Your sources</h5>
+        <ul><li>A file whose name holds a character you cannot see is now not read; What was read says why.</li><li>A connected service’s item, like a Jira issue, could silently be read without its comments. The agent is now asked to read what bears on your goal or say what it left out; What was read says when an answer was cut. You are asked again to agree to what is sent.</li><li>What was read showed each use of a connected service, like Jira, as code with your site’s ID. It now says the tool and what the agent asked, in words, but not of earlier uses.</li><li>A web search could show line breaks on What was read, looking like another line, like a use that never happened. Each search now shows on one line, earlier ones too.</li><li>With an earlier round folded away, What was read could say “Nothing was read from it.” of a source read in that round. It now says the earlier round says what became of it.</li></ul>
+        <h5>Signing in and paying for the agent</h5>
+        <ul><li>With your own key, Maieutica could say “Your key is kept.” when the password store had not, offer “Go back to your Claude plan” again once pressed, or stay at “Removing” in Settings. Each now says what happened.</li><li>A key typed while another was being kept could be said kept though never kept, or a key dialog say “Keeping your key” for good. Keys you keep and returns to your Claude plan now take turns and say what became of them, even with a late password store.</li><li>If you closed Maieutica while signing in, its sign-in program could run on after it closed, or start again. Closing now ends it and starts nothing more: if your code was still being checked, sign in again.</li><li>On Linux, a key said “Not kept” while the password store asked for a password was kept once unlocked, and Settings still said your Claude plan paid. It now says the key is not kept yet and what unlocking does, and changes once it is.</li><li>If Maieutica did not answer as you removed your key or went back to your Claude plan, it said the key was kept even when gone, and offered a stopped turn no way on. It now says that is not known, then what happened once it answers.</li></ul>
+        <h5>Learning a step</h5>
+        <ul><li>A long step could be given up as unheard from for 120 seconds while the agent still wrote it. Maieutica now hears the agent as it writes, so a long step is written.</li></ul>
+        <h5>Closing Maieutica</h5>
+        <ul><li>A change made just before closing, like a rename, answer or setting, could be saved after Maieutica closed, or lost silently. Closing now waits a few seconds for it, and refuses a change made while closing, saying so.</li><li>Starting Maieutica while it was still closing told you to delete a file. It now says it may still be closing: start it in a minute.</li><li>Programs Maieutica started could run on once closed, using your plan. Closing now ends them, stopping a sign-out under way after 2 seconds.</li><li>As Maieutica closed, What was read could say a PDF’s pages were not read, though they may have been sent. None start sending once it closes.</li></ul>
+        <h5>Writing ahead</h5>
+        <ul><li>Pressing Stop as the agent wrote a step ahead made this computer say writing ahead stopped even if your stop was not saved, while other devices still showed it being written. Now it says so beside the run, and “Stop writing ahead” tries again.</li><li>Writing ahead that stopped here said closing stopped it, which cannot be known: your stop may not be saved. It now says only that it is not running here, and that other devices show it being written until a stop is saved.</li><li>Closed while writing steps ahead, Maieutica could save a step to your curricula afterwards. It now gives the step under way a few seconds to be saved, and begins nothing more.</li></ul>
+        <h5>Installing and updating</h5>
+        <ul><li>An update offering several versions could say “Nothing you would notice” of one whose notes did not fit. Now a version too long to show whole says how many of its lines are on getmaieutica.com, linked to them, there and in “Updated to” and About’s “What changed”.</li></ul>
+      </div>
+      <table>
+        <caption class="visually-hidden">Files of version 1.1.0</caption>
+        <thead><tr><th scope="col">File</th><th scope="col">Size</th><th scope="col">SHA-256</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://github.com/keiserapp/maieutica/releases/download/v1.1.0/Maieutica_1.1.0_x64-setup.exe">Maieutica_1.1.0_x64-setup.exe</a></td><td>115 MB</td><td><span class="visually-hidden">SHA-256 </span><code>3dfee6247f245a1d178c25fff63b02b13a2ea03a2091acf531212b2a79de4227</code></td></tr>
+          <tr><td><a href="https://github.com/keiserapp/maieutica/releases/download/v1.1.0/Maieutica_1.1.0_amd64.deb">Maieutica_1.1.0_amd64.deb</a></td><td>180 MB</td><td><span class="visually-hidden">SHA-256 </span><code>8dff1c8a4b41e00767cd01b831893d58cceb8981ed29044e45d0ca00124fe273</code></td></tr>
+        </tbody>
+      </table>
+    </article>
     <article class="version" data-version="1.0.0" aria-labelledby="v1-0-0">
       <header>
         <h3 id="v1-0-0"><span id="v100"></span>1.0.0</h3>
