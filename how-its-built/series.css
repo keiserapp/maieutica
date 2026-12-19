@@ -66,6 +66,8 @@
 .article .causes { list-style: none; padding: 0; }
 .causes li { display: grid; grid-template-columns: 2.5em minmax(0, 1fr); gap: var(--space-m); align-items: baseline; }
 .causes .n { font-family: var(--type-serif); font-size: var(--type-scale-xl); font-weight: var(--type-weight-strong); text-align: right; }
+/* Four-digit counts, such as findings per agent, need a wider number column. */
+.causes.wide li { grid-template-columns: 3.6em minmax(0, 1fr); }
 
 .rule { border-top: var(--size-edge) solid var(--colour-line); padding-top: var(--space-m); display: flex; flex-direction: column; gap: var(--space-m); }
 
