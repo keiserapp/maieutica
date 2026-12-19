@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Six AI agents review my code. None may block without a rule · How Maieutica is built</title>
+<meta name="description" content="How Maieutica is built, part 2: six specialist agents, one written standard of 121 rules, rationed review rounds, and what the overrides say.">
+<link rel="icon" href="../../brand/icon-small.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../series.css">
+</head>
+<body>
+<a class="skip" href="#text">Skip to the article</a>
+
+<header class="head">
+  <div class="bar">
+    <a class="home" href="../../" aria-label="Maieutica, the download page">
+      <img class="icon" src="../../brand/icon.svg" alt="" width="32" height="32">
+      <span class="wordmark" role="img" aria-label="Maieutica"></span>
+    </a>
+    <nav aria-label="This site">
+      <a href="../">Built with agents</a>
+      <a href="../../#film">See it work</a>
+      <a href="../../#download">Download</a>
+    </nav>
+  </div>
+  <div class="hero">
+    <p class="crumb"><a href="../">How Maieutica is built</a> · Part 2 of 7</p>
+    <h1>Six AI agents review my code. None may block without a rule</h1>
+    <p class="lede">Who reviews what and when, the one standard they judge against, what the reviews cost, and what the overrides say.</p>
+    <p class="byline">Richard Keiser · December 2026 · Figures as of 18 December 2026</p>
+  </div>
+</header>
+
+<main id="text">
+<article class="article">
+
+  <section class="short" aria-labelledby="short-h">
+    <h2 id="short-h">The short version</h2>
+    <p>The whole article in ten pages, and a four-page guide to write your own review standard.</p>
+    <ol class="strip" aria-label="The carousel, ten pages" tabindex="0">
+      <li><img src="carousel/page-1.webp" width="1080" height="1350" alt="How Maieutica is built, part 2: Six AI agents review my code. None may block without a rule." loading="lazy"></li>
+      <li><img src="carousel/page-2.webp" width="1080" height="1350" alt="One person steers. Six specialists, each with its own brief. I order the backlog and decide; one coding agent defines and builds; a UX designer at definition, four reviewers that may block by citing a rule, and a triage agent after review round 1; under the reviewers, one standard of 121 rules, each from a real defect." loading="lazy"></li>
+      <li><img src="carousel/page-3.webp" width="1080" height="1350" alt="Each reviewer is called only when its risk is in the change. The reviewer on every change; the security reviewer when the agent, generated content, file paths, the local API or export are touched; the UX reviewer when the window changes, clicking through it at two widths; the requirements tracer when a requirement is added or reworded." loading="lazy"></li>
+      <li><img src="carousel/page-4.webp" width="1080" height="1350" alt="3,075 findings in 18 days, 875 of them blocking. Reviewer 1,748 findings, 527 blocking; security reviewer 557, 221 blocking; requirements tracer 500, 54 blocking; UX reviewer 259, 73 blocking. 1 to 18 December 2026, 175 pull requests." loading="lazy"></li>
+      <li><img src="carousel/page-5.webp" width="1080" height="1350" alt="1: No rule, no block. 869 of 875 blocking findings cited a rule of the written standard. The rule cited most, 211 times: FAIL-01, every request either happens or reports why not." loading="lazy"></li>
+      <li><img src="carousel/page-6.webp" width="1080" height="1350" alt="2: Review rounds are a budget. One re-review per round of fixes; follow-up rounds on a smaller model, 310 of 320; a finding that only asks for a test ends when the test is added, 119 findings. Why: on 13 October a week's usage went mostly to fifteen review runs on one pull request." loading="lazy"></li>
+      <li><img src="carousel/page-7.webp" width="1080" height="1350" alt="A simple fix took hours. Most rounds weren't about the bug. 47% of the hours my agents worked went to review and fixing, in one week. The rule since 18 December: every fix names the test that fails without it; after round 1, only fixes of ten minutes or less." loading="lazy"></li>
+      <li><img src="carousel/page-8.webp" width="1080" height="1350" alt="3: A frequent override means the rule is wrong. 16 of 875 blocks were overridden, each with a written reason; most named a reason outside the change." loading="lazy"></li>
+      <li><img src="carousel/page-9.webp" width="1080" height="1350" alt="Your review standard, in four pages: the roster, the standard, the round, the weekly check. The free guide at getmaieutica.com/how-its-built." loading="lazy"></li>
+      <li><img src="carousel/page-10.webp" width="1080" height="1350" alt="Give every reviewer a brief, a trigger and one rulebook. Lead the system, not the agents. Coming next: parts 3 to 7." loading="lazy"></li>
+    </ol>
+    <div class="ctas">
+      <a class="button primary" href="a-review-standard-your-agents-cant-argue-with.pdf">The guide: A review standard your agents can't argue with (PDF, 4 pages)</a>
+      <a class="button" href="carousel.pdf">The carousel (PDF)</a>
+    </div>
+  </section>
+
+  <h2>The challenge on day one</h2>
+  <p>On the first day, I asked for one review agent that gates every change, and invited it to challenge the idea. It did. A gate on every finding, it wrote, makes you the appeals court for your own code: you argue with an agent about naming, and soon learn to dismiss it. Findings differ widely in value. And one reviewer shares the blind spots of the author it reviews.</p>
+  <p>So the decision became three sentences: gate on severity, require a cited rule, allow a recorded override. Four months later, that decision holds a team of six.</p>
+
+  <h2>Six specialists, each with its own brief</h2>
+  <p>In <a href="../the-rules-came-from-the-defects/">part 1</a> I showed the setup: I order one backlog, and one coding agent defines and builds what is next. Around it work six specialist agents. Each has its own instructions, and each is called only when its kind of risk is in the change.</p>
+
+  <figure class="system" aria-labelledby="roster-h">
+    <h3 id="roster-h">The roster, in the order they act on a change</h3>
+    <ol class="flow">
+      <li class="you"><strong>Me</strong>Order the backlog, decide, and own the standard.</li>
+      <li><strong>UX designer</strong>At definition: draws the flow and every state before a screen is built. Never blocks.</li>
+      <li class="key"><strong>Reviewer</strong>Every change: correctness, the requirements, silent failure.</li>
+      <li><strong>Security reviewer</strong>When the agent, generated content, file paths, the local API or export are touched.</li>
+      <li><strong>UX reviewer</strong>When the window changes. It clicks through it at two widths.</li>
+      <li><strong>Requirements tracer</strong>When a requirement is added or reworded.</li>
+      <li><strong>Triage</strong>After review round 1: decides what is worth filing, starting from no.</li>
+    </ol>
+    <figcaption class="note">The architecture work of the definition is done by the coding agent itself, with a skill for decision records, not by a separate agent.</figcaption>
+  </figure>
+
+  <p>The briefs differ on purpose. The security reviewer assumes the author was careless and the model hostile, and it deliberately does not share the reviewer's checklist. A second reviewer with the same checklist would find the same bugs.</p>
+
+  <h2>One standard</h2>
+  <p>The four reviewers judge against one written standard: <span class="lit">121 rules</span> in 16 families, from silent failure to tests that can fail. Every rule traces to a numbered row in the defect log from part 1. A rule with no defect behind it is an opinion, and opinions do not block a merge.</p>
+  <section class="rule" aria-labelledby="fail01">
+    <h3 id="fail01">The rule cited most: FAIL-01</h3>
+    <p>"Every request either happens or reports why not." Blocking, and traced to four defects, the first of them the silent button.</p>
+  </section>
+
+  <h2>What they found</h2>
+  <p>Since 1 December, every merged pull request carries a review record: each round, each reviewer, each finding, the rule it cites, and how it was answered. Counted from those records, from 1 to 18 December, in 175 pull requests:</p>
+  <ul class="causes wide">
+    <li><span class="n">1,748</span><span><strong>Reviewer,</strong> on every change; 527 of them blocking.</span></li>
+    <li><span class="n">557</span><span><strong>Security reviewer,</strong> on 57 pull requests; 221 blocking, the highest share.</span></li>
+    <li><span class="n">500</span><span><strong>Requirements tracer,</strong> on 76; 54 blocking.</span></li>
+    <li><span class="n">259</span><span><strong>UX reviewer,</strong> on 29; 73 blocking.</span></li>
+  </ul>
+  <p>That is 3,075 findings, and <span class="lit">875 blocked a merge</span>. 869 of the 875 cited a rule of today's standard; the other six cited a requirement or a tracing check instead. No rule, no block holds.</p>
+
+  <h2>Review rounds are a budget</h2>
+  <p>Every review is paid from my usage. In October, a week's usage went mostly to fifteen review runs on one pull request. In another review, each round's answers became the next round's findings. So the rounds are rationed: one re-review per round of fixes, never one per fix; follow-up rounds on a smaller model, which 310 of 320 follow-up reviews used; and a finding that only asks for a test ends when the test is added, which closed 119 findings.</p>
+
+  <h2>It isn't solved</h2>
+  <p>Recently a reviewer found a bug with a simple fix, and the fix took hours. When I looked at why, I found round after round of review, full of suggestions, some of them trivial, and most had nothing to do with the bug.</p>
+  <p>It was not a one-off. In the week of 10 to 17 December, <span class="lit">nearly half the hours my agents worked</span> went to review and fixing: 47% of the 131 hours the loop ran. 15 of 33 builds needed three rounds or more.</p>
+  <p>The standard decides what may block a merge. It said nothing about what a round may cost. So on 18 December I changed the rule: every fix of a blocking finding names the test that fails without it, and after round 1 only a fix of ten minutes or less goes in. The rest goes on a list of quick fixes. It is the next thing being built.</p>
+
+  <h2>A frequent override means the rule is wrong</h2>
+  <p>A reviewer may be overruled, with a written reason in the pull request. In 18 days, <span class="lit">16 of 875 blocks</span> were. Most named a reason outside the change: a decision I had already made, code older than the change, or a threat outside the trust boundary of the loop.</p>
+  <p>So the overrides are what I read, more than the findings. When one rule is overridden again and again for the same reason, the rule is wrong, and I fix the standard instead of arguing with it each time.</p>
+
+  <h2>What a leader can take from it</h2>
+  <ul>
+    <li>Give every reviewer a different brief and a trigger. Not every change needs every reviewer.</li>
+    <li>Make one written standard the only thing that can block. Trace each rule to a real failure.</li>
+    <li>Treat review rounds as a budget, and measure where the hours go.</li>
+    <li>Read the overrides every week. They tell you which rule to fix.</li>
+  </ul>
+  <p>Lead the system, not the agents.</p>
+  <div class="guide">
+    <h3>Write your own</h3>
+    <p>The guide has a roster to fill in, a standard template with three example rules, a finding's format and the review record, the rationing rules ready to paste into your agents' instructions, and a weekly check.</p>
+    <div class="ctas"><a class="button primary" href="a-review-standard-your-agents-cant-argue-with.pdf">Download the guide (PDF, 4 pages)</a></div>
+  </div>
+
+  <h2>Limits</h2>
+  <p>This is one person, one codebase and 18 days of review records. All the agents come from one model family, the risk the day-one challenge named; their different briefs are my answer to it, not a proof. The reviews run on my Claude plan, so I count their cost in hours, not money. And I have no figures to compare with a human team: the 47% is what I measure and act on, not a verdict on agents.</p>
+
+  <h2>Coming in this series</h2>
+  <ol class="series">
+    <li><a href="../the-rules-came-from-the-defects/">1 · The rules came from the defects</a></li>
+    <li><a href="./" aria-current="page">2 · Six agents, one standard</a> (this article)</li>
+    <li class="soon">3 · Steering a team that never sleeps</li>
+    <li class="soon">4 · When the machine started building itself</li>
+    <li class="soon">5 · Measure the flow, not the output</li>
+    <li class="soon">6 · Is the tutor any good?</li>
+    <li class="soon">7 · Seven lessons for leading agents</li>
+  </ol>
+
+  <div class="doors">
+    <p>Want more, or to compare notes? <a href="https://www.linkedin.com/in/richardkeiser/">Message me on LinkedIn.</a></p>
+    <p>And what all this built: Maieutica, a curriculum made for you. It is free, and needs a paid Claude plan or an Anthropic API key.</p>
+    <div class="ctas"><a class="button primary" href="../../#download">Download Maieutica</a></div>
+  </div>
+
+</article>
+</main>
+
+<footer class="foot">
+  <p>Maieutica is made by Richard Keiser in Zurich. Its download page has one address, <strong>getmaieutica.com</strong>: a copy offered anywhere else is not from him unless this page links to it.</p>
+</footer>
+</body>
+</html>
