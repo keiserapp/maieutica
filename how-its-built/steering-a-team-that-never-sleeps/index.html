@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>My agents never sleep. So I wrote down what needs me · How Maieutica is built</title>
+<meta name="description" content="How Maieutica is built, part 3: who decides when agents work day and night, the three kinds of decision that wait for me, and what still needs a hand.">
+<link rel="icon" href="../../brand/icon-small.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../series.css">
+</head>
+<body>
+<a class="skip" href="#text">Skip to the article</a>
+
+<header class="head">
+  <div class="bar">
+    <a class="home" href="../../" aria-label="Maieutica, the download page">
+      <img class="icon" src="../../brand/icon.svg" alt="" width="32" height="32">
+      <span class="wordmark" role="img" aria-label="Maieutica"></span>
+    </a>
+    <nav aria-label="This site">
+      <a href="../">Built with agents</a>
+      <a href="../../#film">See it work</a>
+      <a href="../../#download">Download</a>
+    </nav>
+  </div>
+  <div class="hero">
+    <p class="crumb"><a href="../">How Maieutica is built</a> · Part 3 of 7</p>
+    <h1>My agents never sleep. So I wrote down what needs me</h1>
+    <p class="lede">How 256 items waiting for me became 7 in a day, which decisions stayed mine, what the agents decide without me, and what still needs a hand.</p>
+    <p class="byline">Richard Keiser · December 2026 · Figures as of 27 December 2026</p>
+  </div>
+</header>
+
+<main id="text">
+<article class="article">
+
+  <section class="short" aria-labelledby="short-h">
+    <h2 id="short-h">The short version</h2>
+    <p>One question from my agents, from the queue to the merge, in 90 seconds. And a four-page guide to draw your own decision map.</p>
+    <figure class="clip tall">
+      <video controls preload="none" playsinline poster="poster.jpg" width="1080" height="1350" aria-describedby="clip-about">
+        <source src="steering-a-team-that-never-sleeps.mp4" type="video/mp4">
+        <p>This browser cannot play the video. <a href="#clip-words">What it shows is written below.</a></p>
+      </video>
+      <figcaption id="clip-about" class="note">Silent, with captions, 90 seconds. The screens are the real backlog app with the real items of those days, rebuilt from the repository. Three things were done for the video: choosing B once more, typing my reason in the words of this article, and moving the item up the list.</figcaption>
+    </figure>
+    <details id="clip-words">
+      <summary>What the video shows, as text</summary>
+      <ol>
+        <li>The backlog app on 3 December: “256 items wait for you.” My agents work day and night.</li>
+        <li>Its three counts: 70 decisions, 20 things only I can do, 166 proposals to accept or decline. Two thirds were proposals, nearly all from the agents themselves.</li>
+        <li>So I wrote down what is mine to decide: real options with a trade-off, a new or changed product requirement, a new or changed architecture decision. The agents decide the rest, and write down why.</li>
+        <li>The app on 26 December: 2 items wait.</li>
+        <li>One of them opens. It asks whether a learner’s goal may name a health condition the learner told the agent of, or only what the condition asks of the plan. It comes with options, what speaks for and against each, and a recommendation.</li>
+        <li>The agent recommends A: leave the condition out.</li>
+        <li>I choose B: the goal may name it. And I type why: the curriculum belongs to the learner. So the learner decides what it says about them.</li>
+        <li>About six hours later: defined again for B, built, reviewed, merged.</li>
+        <li>The same item is dragged up the list of 26 December. I steer by order; the loop works from the top.</li>
+        <li>A chart of the items waiting for me at the end of each day: 256 on 3 December, never more than 3 since 5 December.</li>
+        <li>Lead the system, not the agents.</li>
+      </ol>
+    </details>
+    <div class="ctas">
+      <a class="button primary" href="who-decides-a-decision-map-for-you-and-your-agents.pdf">The guide: Who decides? A decision map for you and your agents (PDF, 4 pages)</a>
+    </div>
+  </section>
+
+  <h2>The queue</h2>
+  <p>On 3 December, <span class="lit">256 items in my backlog were waiting for me</span>. Three days earlier it had been 141. The backlog app counted them in three groups: 70 decisions, 20 things only I could do, and 166 proposals to accept or decline. A day later, 7 were waiting.</p>
+  <p>This is the story of that day, and of why the queue has stayed short since.</p>
+
+  <h2>One tool, two roles</h2>
+  <p>When the backlog app was built, I could watch items being picked, new ones created, and decisions waiting for me. I felt like Flow Master and Product Manager in one person, with one tool.</p>
+  <p>Then the queue grew. Nearly all of the 166 proposals came from the agents’ own reviews and designs. The better the team worked, the more it asked. I had become the bottleneck of my own team.</p>
+
+  <h2>How the loop works</h2>
+  <p>The loop is a run of a coding agent. A finished run starts the next one. A run takes the top of my backlog, defines what is new among the first eight items, builds one item, sometimes with a few small ones beside it, has it reviewed by the agents from <a href="../six-agents-one-standard/">part 2</a>, and merges it when every check is green.</p>
+  <p>Since 5 December, <span class="lit">almost a third of its merges</span> came between 10 pm and 6 am. I don’t hand out work. I steer by the order of the list: what I move up is built sooner.</p>
+  <p>That only works while the loop isn’t waiting for me.</p>
+
+  <h2>Which decisions are mine</h2>
+  <p>On 4 December I wrote the rule down, for my agents and for me:</p>
+  <blockquote><p>“Just because an item is new it should not need me, the reason why it needs me is if there are different options, a major change in a requirement, or a major architectural change.”</p></blockquote>
+  <p>In the code it became stricter and clearer. An item may wait for me for three reasons:</p>
+  <ol>
+    <li><strong>Real options with a trade-off.</strong> Two or more alternatives, and choosing between them weighs cost, risk or what the product is for. If one option is at least as good on everything I would weigh, the agent takes it.</li>
+    <li><strong>A new or changed product requirement.</strong> What Maieutica promises its users is mine.</li>
+    <li><strong>A new or changed architecture decision.</strong> Those are the expensive ones to reverse.</li>
+  </ol>
+  <p>The item must name its reason, or the check refuses it. As in <a href="../the-rules-came-from-the-defects/">part 1</a>: a rule that matters is enforced in code, not only in a prompt.</p>
+
+  <section class="rule" aria-labelledby="question-h">
+    <h3 id="question-h">A question worth asking</h3>
+    <p>An agent writes for the next agent: everything, in order. Some items ran to several pages. So a question for me has a form with limits: the question in 120 characters, why it matters, each option with what speaks for and against it, its size, how sure the agent is, and a recommendation with its reason.</p>
+    <p>The one in the video: Maieutica’s agent should also ask a learner what could get in the way, and about health where the subject strains the body. In our tests, an invented learner had a heart attack fourteen months earlier. The agent never asked, and planned a fast 10 km race. So it will ask. But may the learning goal then name the condition, or only say what it asks of the plan, such as “only at the effort your doctor has cleared”?</p>
+    <p>The agent recommended leaving the condition out: the plan needs only that, and what is left out can still be added later. I decided for naming it. The curriculum belongs to the learner, so the learner decides what it says about them. If the app leaves the condition out, the app has made that choice. If the goal names it, the learner sees it and can take it out. That has a price: anyone they share the page or the folder with can read it too, and earlier wordings stay in the folder.</p>
+    <p><span class="lit">About six hours later</span> it was defined again for my answer, built, reviewed and merged. The recommendation was sensible, and I still decided differently. That is why the question came to me.</p>
+  </section>
+
+  <h2>What they decide alone</h2>
+  <p>Almost everything else. Since 5 December the agents decided <span class="lit">69 items alone</span>, each with the reason written in the item and listed in a daily summary. In the same time, 38 items came to me as a question.</p>
+  <p>Even a critical change merges by itself: it is named to me, not stopped. The exceptions are the files that run the checks on GitHub, and a release. Those stay mine.</p>
+  <p>This has a price. A choice I would have made differently can land, and I find it afterwards, in the summary or in the product. I accept that. The other way, 256 items waited, and the queue grew every day.</p>
+
+  <h2>It wasn’t magic</h2>
+  <p>The number fell in one day because of a clean-up, not because of the rule alone. With the loop still paused, agents went through all 256 with the new rule in hand. I had allowed them to close what wasn’t worth keeping:</p>
+  <ul class="causes wide">
+    <li><span class="n">126</span><span><strong>Closed.</strong> 65 went into another item or were replaced by one, 59 weren’t worth their cost, 2 were obsolete.</span></li>
+    <li><span class="n">115</span><span><strong>Back to the agents</strong> as work, with no question for me in it.</span></li>
+    <li><span class="n">8</span><span><strong>Already done.</strong></span></li>
+    <li><span class="n">7</span><span><strong>Still mine.</strong></span></li>
+  </ul>
+  <p>The rule’s part is what came after. It holds for each new item, so the queue has stayed short.</p>
+
+  <figure class="system" aria-labelledby="waiting-h">
+    <h3 id="waiting-h">Items waiting for a decision of mine, at the end of each day</h3>
+    <svg class="bars" viewBox="0 0 640 292" role="img" aria-labelledby="waiting-h waiting-about">
+      <line class="axis" x1="0" y1="250" x2="640" y2="250"/>
+      <rect class="bar" x="2.0" y="131.0" width="19.7" height="119.0"/><rect class="bar" x="25.7" y="95.6" width="19.7" height="154.4"/><rect class="bar" x="49.4" y="61.8" width="19.7" height="188.2"/><rect class="bar" x="73.1" y="34.0" width="19.7" height="216.0"/><rect class="bar rest" x="96.8" y="244.1" width="19.7" height="5.9"/><rect class="bar rest" x="120.5" y="248.0" width="19.7" height="2.0"/><rect class="bar rest" x="239.0" y="248.0" width="19.7" height="2.0"/><rect class="bar rest" x="357.6" y="248.0" width="19.7" height="2.0"/><rect class="bar rest" x="405.0" y="248.0" width="19.7" height="2.0"/><rect class="bar rest" x="452.4" y="247.5" width="19.7" height="2.5"/><rect class="bar rest" x="476.1" y="248.0" width="19.7" height="2.0"/><rect class="bar rest" x="499.8" y="248.0" width="19.7" height="2.0"/><rect class="bar rest" x="547.2" y="248.0" width="19.7" height="2.0"/><rect class="bar rest" x="594.6" y="248.0" width="19.7" height="2.0"/><rect class="bar rest" x="618.3" y="248.0" width="19.7" height="2.0"/>
+      <text x="97" y="52">256 on 3 December</text>
+      <text x="121" y="236">7 a day later, then never more than 3</text>
+      <text class="dim" x="0" y="282">30 Nov</text>
+      <text class="dim" x="640" y="282" text-anchor="end">26 Dec</text>
+    </svg>
+    <figcaption class="note" id="waiting-about">141, 183, 223 and 256 from 30 November to 3 December, 7 on 4 December, 1 on 5 December, and between 0 and 3 since, up to 26 December. New items the agents propose wait in a list of their own, never more than 5 at the end of a day since 5 December.</figcaption>
+  </figure>
+
+  <p>And 115 items of work don’t disappear by leaving my queue. They come back in part 4.</p>
+
+  <h2>What still needs a hand</h2>
+  <p>It isn’t hands-off. Since 12 December, a stopped run needed an answer or a step from me <span class="lit">28 times</span>: a test only I could do, a permission to merge, a question in the middle of a build. And some days the machine itself was the work:</p>
+  <ul>
+    <li><strong>3 December:</strong> I paused the loop. In 23 hours, my two test runners had worked for 18.4 hours, and 96% of that went to changes that touched no product code.</li>
+    <li><strong>17 December:</strong> I stopped it for 22 hours, to test changes to the checks on my own computer.</li>
+    <li><strong>18 December:</strong> its own check refused four definitions, and I had to let them through.</li>
+    <li><strong>23 December:</strong> two tests blocked a definition and were fixed by hand.</li>
+  </ul>
+
+  <h2>What a leader can take from it</h2>
+  <ul>
+    <li>Write down which decisions are yours. If the list is long, you are the bottleneck.</li>
+    <li>Make every question carry options and a recommendation.</li>
+    <li>Let the team decide the rest, and ask for the reason, not for permission.</li>
+    <li>Steer by the order of the work, not by handing it out.</li>
+    <li>Watch the queue, not the people.</li>
+  </ul>
+  <p>None of this is new. Good leaders have worked like this with people for a long time. With agents, you notice within days when you don’t.</p>
+  <p>Lead the system, not the agents.</p>
+  <div class="guide">
+    <h3>Draw your own map</h3>
+    <p>The guide has the decision map with room for your own rows, the one-page question with a real example, three rules ready to paste into your agents’ instructions, the check worth writing in code, and a weekly check.</p>
+    <div class="ctas"><a class="button primary" href="who-decides-a-decision-map-for-you-and-your-agents.pdf">Download the guide (PDF, 4 pages)</a></div>
+  </div>
+
+  <h2>Limits</h2>
+  <p>This is one person, one codebase and four weeks of data. The number of waiting items says nothing about how good the decisions were, neither mine nor the agents’. And I decide alone: in a company, some of these decisions belong to several people, and the map gets more rows.</p>
+
+  <h2>Coming in this series</h2>
+  <ol class="series">
+    <li><a href="../the-rules-came-from-the-defects/">1 · The rules came from the defects</a></li>
+    <li><a href="../six-agents-one-standard/">2 · Six agents, one standard</a></li>
+    <li><a href="./" aria-current="page">3 · Steering a team that never sleeps</a> (this article)</li>
+    <li class="soon">4 · When the machine started building itself</li>
+    <li class="soon">5 · Measure the flow, not the output</li>
+    <li class="soon">6 · Is the tutor any good?</li>
+    <li class="soon">7 · Seven lessons for leading agents</li>
+  </ol>
+
+  <div class="doors">
+    <p>Want more, or to compare notes? <a href="https://www.linkedin.com/in/richardkeiser/">Message me on LinkedIn.</a></p>
+    <p>And what all this built: Maieutica, a curriculum made for you. It is free, and needs a paid Claude plan or an Anthropic API key.</p>
+    <div class="ctas"><a class="button primary" href="../../#download">Download Maieutica</a></div>
+  </div>
+
+</article>
+</main>
+
+<footer class="foot">
+  <p>Maieutica is made by Richard Keiser in Zurich. Its download page has one address, <strong>getmaieutica.com</strong>: a copy offered anywhere else is not from him unless this page links to it.</p>
+</footer>
+</body>
+</html>
