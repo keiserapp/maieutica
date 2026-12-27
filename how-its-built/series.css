@@ -80,7 +80,7 @@
 
 .byline { color: var(--colour-on-ink-muted); font-size: var(--type-scale-s); }
 
-/* The short version: the carousel's pages side by side, scrolled across; each page an image with its words as alt text. */
+/* The short version: a video, or a carousel's pages side by side, scrolled across; each page an image with its words as alt text. */
 .short { max-width: none; display: flex; flex-direction: column; gap: var(--space-m); padding-bottom: var(--space-l); border-bottom: var(--size-edge) solid var(--colour-line); }
 .short > p { max-width: var(--size-measure); }
 .article .strip { list-style: none; margin: 0; padding: 0 0 var(--space-s); display: flex; flex-direction: row; gap: var(--space-m); overflow-x: auto; scroll-snap-type: x mandatory; }
@@ -91,6 +91,21 @@
 /* The film, on the light page: framed by a hairline, its words a link away. */
 .clip { margin: 0; display: flex; flex-direction: column; gap: var(--space-s); max-width: none; }
 .clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius-l); background: var(--colour-ink); }
+
+/* A video drawn for a phone, 4:5: no wider than the narrow column, so it fits a window's height. */
+.clip.tall video { aspect-ratio: 4 / 5; max-width: min(100%, 30em); }
+.short summary { cursor: pointer; padding: var(--space-s) 0; width: fit-content; text-decoration: underline; text-underline-offset: 0.2em; }
+
+.article blockquote { margin: 0; border-left: var(--size-edge-strong) solid var(--colour-lit); padding-left: var(--space-l); }
+
+/* A chart of one series, in the page's own colours; its numbers are said in the caption below it. */
+.bars { display: block; width: 100%; height: auto; max-width: var(--size-measure); font-family: var(--type-family); }
+.bars .bar { fill: var(--colour-ink); }
+.bars .rest { fill: var(--colour-lit); }
+.bars .axis { stroke: var(--colour-line); }
+/* The labels shrink with the drawing, so they are set larger than the page's text. */
+.bars text { fill: var(--colour-ink); font-size: calc(var(--type-scale-xl) * 1.2); }
+.bars .dim { fill: var(--colour-muted); font-size: var(--type-scale-xl); }
 
 .guide { border: var(--size-edge-strong) solid var(--colour-lit); border-radius: var(--radius-l); padding: var(--space-l); display: flex; flex-direction: column; gap: var(--space-m); background: var(--colour-panel); }
 .guide h3 { padding-top: 0; }
