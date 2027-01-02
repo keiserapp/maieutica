@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>I set out to build one product. I got three · How Maieutica is built</title>
+<meta name="description" content="How Maieutica is built, part 4: how the tools that build a product became the work, what may enter a backlog now, and what came of it.">
+<link rel="icon" href="../../brand/icon-small.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../series.css">
+</head>
+<body>
+<a class="skip" href="#text">Skip to the article</a>
+
+<header class="head">
+  <div class="bar">
+    <a class="home" href="../../" aria-label="Maieutica, the download page">
+      <img class="icon" src="../../brand/icon.svg" alt="" width="32" height="32">
+      <span class="wordmark" role="img" aria-label="Maieutica"></span>
+    </a>
+    <nav aria-label="This site">
+      <a href="../">Built with agents</a>
+      <a href="../../#film">See it work</a>
+      <a href="../../#download">Download</a>
+    </nav>
+  </div>
+  <div class="hero">
+    <p class="crumb"><a href="../">How Maieutica is built</a> · Part 4 of 7</p>
+    <h1>I set out to build one product. I got three</h1>
+    <p class="lede">How 302 new items landed in my backlog in three days, why only 14 of them were about the product, and what I limited to get back to it.</p>
+    <p class="byline">Richard Keiser · January 2027 · Figures as of 31 December 2026</p>
+  </div>
+</header>
+
+<main id="text">
+<article class="article">
+
+  <section class="short" aria-labelledby="short-h">
+    <h2 id="short-h">The short version</h2>
+    <p><a href="../../">Maieutica is a free app</a> that builds a curriculum around what you want to learn. This series is about how it is built. Last time I showed <a href="../steering-a-team-that-never-sleeps/">who decides when agents work day and night</a>. This article is about what they work on.</p>
+    <p>The chart below shows it. And a four-page guide helps you decide what may enter your own backlog.</p>
+    <div class="ctas">
+      <a class="button primary" href="what-may-enter-your-backlog-a-gate-for-your-agents.pdf">The guide: What may enter your backlog? A gate for your agents (PDF, 4 pages)</a>
+    </div>
+  </section>
+
+  <h2>Three days</h2>
+  <p>From 1 to 3 December, <span class="lit">302 new items landed in my backlog</span>. 14 were about Maieutica. The other 288 were about what builds it: the loop, the backlog app, the tools, the tests and the rules for reviews. In the same three days, 28 items were finished.</p>
+
+  <figure class="system" aria-labelledby="items-h">
+    <h3 id="items-h">New backlog items a day, and what they were about</h3>
+    <svg class="bars" viewBox="0 0 640 292" role="img" aria-labelledby="items-h items-about">
+      <line class="axis" x1="0" y1="250" x2="640" y2="250"/>
+      <rect class="bar rest" x="2.8" y="227.8" width="15" height="22.2"/><rect class="bar" x="2.8" y="68.3" width="15" height="158.5"/><rect class="bar rest" x="23.5" y="243.9" width="15" height="6.1"/><rect class="bar" x="23.5" y="34.0" width="15" height="208.9"/><rect class="bar" x="44.1" y="38.0" width="15" height="212.0"/><rect class="bar" x="64.8" y="189.4" width="15" height="60.6"/><rect class="bar rest" x="85.4" y="235.9" width="15" height="14.1"/><rect class="bar" x="85.4" y="215.7" width="15" height="19.2"/><rect class="bar rest" x="106.0" y="248.0" width="15" height="2.0"/><rect class="bar" x="106.0" y="225.8" width="15" height="21.2"/><rect class="bar" x="147.3" y="221.7" width="15" height="28.3"/><rect class="bar rest" x="168.0" y="241.9" width="15" height="8.1"/><rect class="bar" x="168.0" y="223.8" width="15" height="17.2"/><rect class="bar rest" x="188.6" y="235.9" width="15" height="14.1"/><rect class="bar" x="188.6" y="221.7" width="15" height="13.1"/><rect class="bar rest" x="209.3" y="246.0" width="15" height="4.0"/><rect class="bar" x="209.3" y="229.8" width="15" height="15.1"/><rect class="bar rest" x="229.9" y="239.9" width="15" height="10.1"/><rect class="bar" x="229.9" y="237.9" width="15" height="1.0"/><rect class="bar rest" x="271.2" y="233.9" width="15" height="16.1"/><rect class="bar" x="271.2" y="217.7" width="15" height="15.1"/><rect class="bar rest" x="291.9" y="248.0" width="15" height="2.0"/><rect class="bar" x="291.9" y="241.9" width="15" height="5.1"/><rect class="bar" x="312.5" y="248.0" width="15" height="2.0"/><rect class="bar" x="333.1" y="237.9" width="15" height="12.1"/><rect class="bar rest" x="353.8" y="243.9" width="15" height="6.1"/><rect class="bar" x="353.8" y="241.9" width="15" height="1.0"/><rect class="bar" x="374.4" y="239.9" width="15" height="10.1"/><rect class="bar" x="395.1" y="246.0" width="15" height="4.0"/><rect class="bar rest" x="415.7" y="248.0" width="15" height="2.0"/><rect class="bar" x="415.7" y="227.8" width="15" height="19.2"/><rect class="bar" x="436.4" y="239.9" width="15" height="10.1"/><rect class="bar rest" x="457.0" y="241.9" width="15" height="8.1"/><rect class="bar" x="457.0" y="235.9" width="15" height="5.1"/><rect class="bar rest" x="477.7" y="243.9" width="15" height="6.1"/><rect class="bar" x="477.7" y="241.9" width="15" height="1.0"/><rect class="bar rest" x="498.3" y="233.9" width="15" height="16.1"/><rect class="bar rest" x="519.0" y="225.8" width="15" height="24.2"/><rect class="bar" x="519.0" y="221.7" width="15" height="3.0"/><rect class="bar" x="539.6" y="248.0" width="15" height="2.0"/><rect class="bar rest" x="560.2" y="243.9" width="15" height="6.1"/><rect class="bar" x="560.2" y="229.8" width="15" height="13.1"/><rect class="bar rest" x="580.9" y="233.9" width="15" height="16.1"/><rect class="bar" x="580.9" y="227.8" width="15" height="5.1"/><rect class="bar rest" x="601.5" y="248.0" width="15" height="2.0"/><rect class="bar" x="601.5" y="239.9" width="15" height="7.1"/><rect class="bar rest" x="622.2" y="248.0" width="15" height="2.0"/><rect class="bar" x="622.2" y="237.9" width="15" height="9.1"/>
+      <line class="mark" x1="123.9" y1="118" x2="123.9" y2="250"/>
+      <text x="68" y="54">302 in three days</text>
+      <text x="134" y="142">6 December: the limits</text>
+      <text x="134" y="178">then 177 in 25 days</text>
+      <rect class="bar rest" x="372" y="34" width="20" height="20"/><text x="402" y="54">Maieutica</text>
+      <rect class="bar" x="372" y="70" width="20" height="20"/><text x="402" y="90">What builds it</text>
+      <text class="dim" x="0" y="282">1 Dec</text>
+      <text class="dim" x="640" y="282" text-anchor="end">31 Dec</text>
+    </svg>
+    <figcaption class="note" id="items-about">90, 107 and 105 new items from 1 to 3 December, 14 of them about Maieutica. Then 30, 17 and 12. After the limits of 6 December, 177 in 25 days, 71 of them about Maieutica, 24 of those for the harness that tests its tutor. The loop was paused from 3 to 5 December, so the first fall is not the limits’ work.</figcaption>
+  </figure>
+
+  <h2>One product, then three</h2>
+  <p>I built version 1.0 slice by slice. Each slice was a new chat with a hand-over, and I reviewed and tested before the next one began. After 1.0, the work became many small improvements. So I built two tools: a backlog app to steer, and a loop that takes the next item, builds it, has it reviewed and merges it. It was wonderful to see how items were picked up automatically, 24/7.</p>
+  <p>But after the first week I saw where the work went. In the first five days, one fix reached Maieutica: <span class="lit">66 lines of code. The two tools got almost 12,000.</span> I had set out to build one product. Now I had three, and two of them were building themselves.</p>
+
+  <h2>Why it happened</h2>
+  <p>Nobody did anything wrong. The agents did what I had asked for, and it added up:</p>
+  <ul>
+    <li><strong>On average, a change brought more work than it closed.</strong> Several agents read each change, and what they found was written down. One of them had this in its instructions: “A review that passes still ends with proposals.”</li>
+    <li><strong>Filing was cheap, closing was expensive.</strong> A new item took one command. Finishing one took a definition, a build, reviews and all the tests.</li>
+    <li><strong>The machine reviewed itself.</strong> A change to the loop was reviewed like any other, so the agents found more to do about the loop. And they ranked it high: on 6 December, 50 open items were marked as next, and 34 of them were about the machine.</li>
+  </ul>
+  <p>Agents turn attention into work. Whatever you let them look at, they will find something to do about it.</p>
+
+  <h2>What may enter now</h2>
+  <p>On 6 December I had the growth analysed, and the same day I set limits. Four days later I made them stricter. They are held in code, at the moment an item is filed:</p>
+  <ol>
+    <li><strong>One new finding per change, and only a serious one.</strong> The rest stays in the description of the change, and nobody follows it up. Design ideas and small fixes elsewhere have short lists of their own. What I ask for myself is not counted.</li>
+    <li><strong>A small fix is made where it is found.</strong> If it takes 30 minutes or less and its files are already being changed, filing it is refused.</li>
+    <li><strong>An agent judges every other idea, and starts from no.</strong> It asks who meets the problem, whether it was seen, and whether anyone would notice in three months if it were never done.</li>
+    <li><strong>What is valid but not now goes to an icebox,</strong> with its reason. A defect that causes trouble again comes back by itself.</li>
+  </ol>
+  <p>In those three days, the agents brought in <span class="lit">about ten new items for each one finished</span>. Since 7 December, it is four for every ten: 63 of the 177 new items came from them, and 157 items were finished.</p>
+
+  <section class="rule" aria-labelledby="hid-h">
+    <h3 id="hid-h">“So you hid them?”</h3>
+    <p>A fair question. My open items fell from 454 on 3 December to 57 on 6 December, and most of that was not work done. Two clean-ups closed or parked it. On 6 December alone, 270 items went to the icebox, 78 of them closed before, and 263 are still there.</p>
+    <p>In part 3 I wrote that 115 items went back to the agents as work, and that they would come back here. So: 5 are done, 1 is open, and 109 were parked or closed. Of the 302 items of those three days, 55 are done, 1 is open, and 246 were parked or closed.</p>
+    <p>Many of these ideas were sound. They just were not worth doing before the product.</p>
+  </section>
+
+  <h2>Does it pay off?</h2>
+  <p>It is starting to. Lines of code are not value, but they show where the work goes.</p>
+  <p>In the first week, from 30 November to 6 December, Maieutica got about 600 new lines and the two tools almost 13,000. From 7 to 17 December the tools still got more, 7,600 to 4,100. In the last two weeks of December it was the other way round: <span class="lit">almost 23,000 for Maieutica, 9,000 for the tools</span>.</p>
+  <p>The 23,000 include 8,000 lines of a harness that tests Maieutica’s tutor. It belongs to the product: I use what it finds to improve how Maieutica sets the goal, creates the modules and teaches. Those improvements go into version 2.0, which I am working on now. How the harness works, and what it found, is the topic of part 6.</p>
+  <p>I could not have done version 1.1 and the work on 2.0 without the loop and the backlog app. That is my judgement, not a measurement.</p>
+
+  <h2>What it asks of me</h2>
+  <p>At first the loop needed my input all the time. Now it is a few times a day: in the last week of December, 17 questions, 13 new items to say yes or no to, and 6 stopped runs. That is about five a day. It can easily run a day without me. I haven’t tried longer yet, but I believe it could go on for a couple of days.</p>
+  <p>I also took one rule out again. On 6 December I had limited the machine’s share of the work, to protect the product. Two weeks later I removed that limit, because the other rules did the job.</p>
+
+  <h2>What a leader can take from it</h2>
+  <ul>
+    <li>The tools you build for your team are products too. Give them an owner, a budget and a “not now”.</li>
+    <li>Limit what may enter, not how hard the team works.</li>
+    <li>Make fixing a small thing cheaper than filing it.</li>
+    <li>Ask of every idea: would anyone miss it in three months?</li>
+    <li>Count once a week how much of the new work is about your own tools.</li>
+  </ul>
+  <p>Teams of people do this too: the build system, the internal platform, the process for the process. It only takes them longer.</p>
+  <p>Lead the system, not the agents.</p>
+  <div class="guide">
+    <h3>Build your own gate</h3>
+    <p>The guide has a one-week count of what enters and what it is about, the four questions an item must answer, the limits ready to paste into your agents’ instructions, the check worth writing in code, and a weekly check.</p>
+    <div class="ctas"><a class="button primary" href="what-may-enter-your-backlog-a-gate-for-your-agents.pdf">Download the guide (PDF, 4 pages)</a></div>
+  </div>
+
+  <h2>Limits</h2>
+  <p>This is one person, one codebase and one month. The limits are not the only cause of the turn: I also moved to a larger Claude plan in the middle of December, and to a newer model on the 25th. And nobody can count what I lost by saying no. If an idea in the icebox was a good one, I will only know when I miss it.</p>
+
+  <h2>Coming in this series</h2>
+  <ol class="series">
+    <li><a href="../the-rules-came-from-the-defects/">1 · The rules came from the defects</a></li>
+    <li><a href="../six-agents-one-standard/">2 · Six agents, one standard</a></li>
+    <li><a href="../steering-a-team-that-never-sleeps/">3 · Steering a team that never sleeps</a></li>
+    <li><a href="./" aria-current="page">4 · When the machine started building itself</a> (this article)</li>
+    <li class="soon">5 · Measure the flow, not the output</li>
+    <li class="soon">6 · Is the tutor any good?</li>
+    <li class="soon">7 · Seven lessons for leading agents</li>
+  </ol>
+
+  <div class="doors">
+    <p>Want more, or to compare notes? <a href="https://www.linkedin.com/in/richardkeiser/">Message me on LinkedIn.</a></p>
+    <p>And what all this built: Maieutica, a curriculum made for you. It is free, and needs a paid Claude plan or an Anthropic API key.</p>
+    <div class="ctas"><a class="button primary" href="../../#download">Download Maieutica</a></div>
+  </div>
+
+</article>
+</main>
+
+<footer class="foot">
+  <p>Maieutica is made by Richard Keiser in Zurich. Its download page has one address, <strong>getmaieutica.com</strong>: a copy offered anywhere else is not from him unless this page links to it.</p>
+</footer>
+</body>
+</html>

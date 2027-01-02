@@ -98,11 +98,12 @@
 
 .article blockquote { margin: 0; border-left: var(--size-edge-strong) solid var(--colour-lit); padding-left: var(--space-l); }
 
-/* A chart of one series, in the page's own colours; its numbers are said in the caption below it. */
+/* A chart of one series or two, in the page's own colours; its numbers are said in the caption below it. */
 .bars { display: block; width: 100%; height: auto; max-width: var(--size-measure); font-family: var(--type-family); }
 .bars .bar { fill: var(--colour-ink); }
 .bars .rest { fill: var(--colour-lit); }
 .bars .axis { stroke: var(--colour-line); }
+.bars .mark { stroke: var(--colour-muted); stroke-dasharray: 5 4; }
 /* The labels shrink with the drawing, so they are set larger than the page's text. */
 .bars text { fill: var(--colour-ink); font-size: calc(var(--type-scale-xl) * 1.2); }
 .bars .dim { fill: var(--colour-muted); font-size: var(--type-scale-xl); }
